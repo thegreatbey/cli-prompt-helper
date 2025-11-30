@@ -72,7 +72,7 @@ pub fn prompt_str(prompt: &str) -> Result<String, PromptError> {
 /// println!("city: {city}");
 /// ```
 pub fn prompt_default(prompt: &str, default: &str) -> Result<String, PromptError> {
-	//show prompt like: city [London]: 
+	//show prompt like: city [London]:
 	let formatted = format!("{prompt} [{default}]: ");
 	let mut out = io::stdout();
 	out.write_all(formatted.as_bytes())?;
@@ -308,5 +308,3 @@ mod tests {
 		);
 	}
 }
-
-
