@@ -1,0 +1,19 @@
+[package]
+name = "cli-prompt-helper"
+version = "0.1.0"
+edition = "2021"
+description = "small light weight crate for helper functions to prompt on stdin/stdout for small CLIs."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["cli", "prompt", "stdin", "io"]
+categories = ["command-line-interface", "development-tools"]
+repository = "https://github.com/thegreatbey/cli-prompt-helper"
+homepage = "https://github.com/thegreatbey/cli-prompt-helper"
+documentation = "https://github.com/thegreatbey/cli-prompt-helper/README.md"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+
