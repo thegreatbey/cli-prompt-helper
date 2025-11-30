@@ -40,8 +40,10 @@ impl std::error::Error for PromptError {
 /// Ask once and return the entered line with the trailing newline removed.
 /// - prints the given prompt, flushes stdout, then reads a line from stdin
 /// - removes only the final `\n`/`\r\n`, keeping other whitespace intact
+///
 /// This function blocks on stdin.
-/// #Examples
+///
+/// # Examples
 /// ```no_run
 /// use cli_prompt_helper::prompt_str;
 ///
@@ -123,6 +125,7 @@ where
 /// Ask a yes/no question, accepting `y/yes` or `n/no` (case-insensitive).
 /// - empty answer returns the provided `default`
 /// - prints the prompt with a `[Y/n]` or `[y/N]` hint based on `default`
+///
 /// This function blocks on stdin.
 /// # Examples
 /// ```no_run
@@ -288,23 +291,14 @@ mod tests {
 		//empty -> default true
 		let mut input1 = Cursor::new(b"\n");
 		let mut sink1 = Vec::new();
-		assert_eq!(
-			prompt_yes_no_from(&mut sink1, "continue?", true, &mut input1).unwrap(),
-			true
-		);
+		assert!(prompt_yes_no_from(&mut sink1, "continue?", true, &mut input1).unwrap());
 		//n -> false
 		let mut input2 = Cursor::new(b"n\n");
 		let mut sink2 = Vec::new();
-		assert_eq!(
-			prompt_yes_no_from(&mut sink2, "continue?", true, &mut input2).unwrap(),
-			false
-		);
+		assert!(!prompt_yes_no_from(&mut sink2, "continue?", true, &mut input2).unwrap());
 		//YES -> true
 		let mut input3 = Cursor::new(b"YES\n");
 		let mut sink3 = Vec::new();
-		assert_eq!(
-			prompt_yes_no_from(&mut sink3, "continue?", false, &mut input3).unwrap(),
-			true
-		);
+		assert!(prompt_yes_no_from(&mut sink3, "continue?", false, &mut input3).unwrap());
 	}
 }
